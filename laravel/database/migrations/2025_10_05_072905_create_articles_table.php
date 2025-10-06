@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('author')->nullable();
             $table->string('category')->nullable();
             $table->string('url');
-            $table->string('image_url')->nullable();
+            $table->string('image_url',1000)->nullable();
             $table->timestamp('published_at');
             $table->timestamps();
             

@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Log;
 class NewsApiProvider implements NewsProviderInterface
 {
     private string $apiKey;
+    // private string $baseUrl = 'https://newsapi.org/v2';
     private string $baseUrl = 'https://newsapi.org/v2';
 
     public function __construct()
@@ -33,7 +34,8 @@ class NewsApiProvider implements NewsProviderInterface
                 $params['q'] = $query;
             }
 
-            $endpoint = $category ? '/top-headlines' : '/everything';
+            // $endpoint = $category ? '/top-headlines&country=us' : '/everything';
+            $endpoint = '/top-headlines?country=us';
             
             $response = Http::get($this->baseUrl . $endpoint, $params);
 
